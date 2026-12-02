@@ -5,7 +5,6 @@
 
 module Codec.Audio.WaveSpec (spec) where
 
-import Codec.Audio.Wave
 import Data.ByteString qualified as B
 import Data.Set qualified as E
 import Data.Word
@@ -13,6 +12,8 @@ import System.IO
 import System.IO.Temp (withSystemTempFile)
 import Test.Hspec
 import Test.QuickCheck
+
+import Codec.Audio.Wave
 
 -- The test suite has two parts. In the first part we establish that the
 -- library is capable of reading various sample files. In the second part,
@@ -88,7 +89,10 @@ spec = do
       waveDataSize `shouldBe` 48140
       waveSamplesTotal `shouldBe` 12035
       waveOtherChunks
-        `shouldBe` [("PEAK", "\SOH\NUL\NUL\NUL\139\214FX\205\204L?,\SOH\NUL\NUL")]
+        `shouldBe` [ ( "PEAK",
+                       "\SOH\NUL\NUL\NUL\139\214FX\205\204L?,\SOH\NUL\NUL"
+                     )
+                   ]
       waveByteRate w `shouldBe` 192000
       waveBitRate w `shouldBe` 1536.0
       waveBitsPerSample w `shouldBe` 32
@@ -106,7 +110,10 @@ spec = do
       waveDataSize `shouldBe` 104080
       waveSamplesTotal `shouldBe` 13010
       waveOtherChunks
-        `shouldBe` [("PEAK", "\SOH\NUL\NUL\NUL\243\215FX\205\204L?d\NUL\NUL\NUL")]
+        `shouldBe` [ ( "PEAK",
+                       "\SOH\NUL\NUL\NUL\243\215FX\205\204L?d\NUL\NUL\NUL"
+                     )
+                   ]
       waveByteRate w `shouldBe` 128000
       waveBitRate w `shouldBe` 1024.0
       waveBitsPerSample w `shouldBe` 64
@@ -176,7 +183,10 @@ spec = do
       waveDataSize `shouldBe` 48140
       waveSamplesTotal `shouldBe` 12035
       waveOtherChunks
-        `shouldBe` [("PEAK", "\SOH\NUL\NUL\NUL\129\DC3GX\205\204L?,\SOH\NUL\NUL")]
+        `shouldBe` [ ( "PEAK",
+                       "\SOH\NUL\NUL\NUL\129\DC3GX\205\204L?,\SOH\NUL\NUL"
+                     )
+                   ]
       waveByteRate w `shouldBe` 192000
       waveBitRate w `shouldBe` 1536.0
       waveBitsPerSample w `shouldBe` 32

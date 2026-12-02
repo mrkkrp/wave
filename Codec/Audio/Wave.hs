@@ -392,7 +392,7 @@ speaker7_1Surround =
 --     * 8 channels: L, R, C, LFE, Lb, Rb, Ls, Rs
 --     * N channels: first N items are taken from @[minBound..maxBound]@ of 'SpeakerPosition's
 readWaveFile ::
-  (MonadIO m) =>
+  MonadIO m =>
   -- | Location of file to read
   FilePath ->
   m Wave
@@ -502,7 +502,9 @@ grabWaveChunks h giveup liftGet mdataSize msamplesTotal = go False
             wave
               { waveDataOffset = fromIntegral offset + 8,
                 waveDataSize = dataSize,
-                waveSamplesTotal = case (waveSamplesTotal wave == 0xffffffff, msamplesTotal) of
+                waveSamplesTotal = case ( waveSamplesTotal wave == 0xffffffff,
+                                          msamplesTotal
+                                        ) of
                   (True, Just samplesTotal) -> samplesTotal
                   _ ->
                     if nonPcm
@@ -575,7 +577,8 @@ readWaveFmt wave = S.runGet $ do
     ( extGuid /= ksdataformatSubtypePcm
         && extGuid /= ksdataformatSubtypeIeeeFloat
     )
-    $ fail ("Unknown or unsupported GUID in extensible fmt chunk" ++ show extGuid)
+    $ fail
+      ("Unknown or unsupported GUID in extensible fmt chunk" ++ show extGuid)
   let ieeeFloat = extGuid == ksdataformatSubtypeIeeeFloat
   when (ieeeFloat && not (bitsPerSample == 32 || bitsPerSample == 64)) $
     fail "The sample format is IEEE Float, but bits per sample is not 32 or 64"
@@ -638,7 +641,7 @@ readChunk h maxSize = do
 -- automatically generated and written (the chunk is required for all
 -- non-PCM formats by the spec), but only for vanilla WAVE.
 writeWaveFile ::
-  (MonadIO m) =>
+  MonadIO m =>
   -- | Where to save the file
   FilePath ->
   -- | Parameters of the WAVE file
